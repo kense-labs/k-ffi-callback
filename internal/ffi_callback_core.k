@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_callback_core;
 
 import std;
 

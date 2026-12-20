@@ -1,7 +1,7 @@
 namespace ffi_callback;
 
 import std;
-import .internal.core;
+import .internal.ffi_callback_core;
 
 struct CallbackTable {
     cap:         i64    = 4,
@@ -29,7 +29,7 @@ fn register_callback(c: CallbackTable&, fn_id: i64, scope_token: i64) -> Callbac
     if fn_id <= 0 || scope_token <= 0 {
         return CallbackHandle { ok: false, rc: 1, .. };
     }
-    let s = core::find_slot(c.active[..], c.cap);
+    let s = ffi_callback_core::find_slot(c.active[..], c.cap);
     if s < 0 {
         return CallbackHandle { ok: false, rc: 2, .. };
     }
