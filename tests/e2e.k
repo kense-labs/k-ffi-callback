@@ -12,5 +12,9 @@ fn main() {
 
     let bad = ffi_callback::register_callback(c, 0, 7);
     assert(!bad.ok && bad.rc == 1);
+    let h2 = ffi_callback::register_callback(c, 102, 8);
+    assert(h2.ok);
+    let full = ffi_callback::register_callback(c, 103, 9);
+    assert(!full.ok && full.rc == 2);
     print("E2E OK");
 }
