@@ -1,6 +1,6 @@
 # k-ffi-callback
 
-K1024 · 回调注册桥接 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1024 · 回调注册桥接 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 跨语言回调注册表，将回调绑定到作用域令牌，作用域撤销后禁止任何旧回调被触发。
 
@@ -11,7 +11,7 @@ K1024 · 回调注册桥接 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ffi_callback;`：
 
 ```sh
-k add kense-labs/k-ffi-callback --version "^0.1.0"
+k add kense-labs/k-ffi-callback --version "^0.1.1"
 k lock
 k audit
 ```
