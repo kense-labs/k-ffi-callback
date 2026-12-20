@@ -1,0 +1,8 @@
+{
+  "scope": "跨语言回调注册表，将回调绑定到作用域令牌，作用域撤销后禁止任何旧回调被触发。",
+  "domain": "回调槽位容量 3、作用域激活标志与派发校验共 48 组注册与触发状态。",
+  "mutant": [
+    "    if c.active[slot] == 0 || c.scope_open[slot] == 0 || c.tokens[slot] != token {",
+    "    if c.active[slot] == 0 || c.tokens[slot] != token {"
+  ]
+}
