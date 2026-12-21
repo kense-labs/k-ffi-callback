@@ -33,16 +33,16 @@ fn register_callback(c: CallbackTable&, fn_id: i64, scope_token: i64) -> Callbac
     if s < 0 {
         return CallbackHandle { ok: false, rc: 2, .. };
     }
-    c.active[s] = fn_id;
-    c.scope_open[s] = 1;
-    c.tokens[s] = scope_token;
+    c.active[(s) & 7] = fn_id;
+    c.scope_open[(s) & 7] = 1;
+    c.tokens[(s) & 7] = scope_token;
     return CallbackHandle { ok: true, rc: 0, slot: s, token: scope_token };
 }
 
 fn close_scope(c: CallbackTable&, scope_token: i64) {
     for i in 0..c.cap {
-        if c.tokens[i] == scope_token {
-            c.scope_open[i] = 0;
+        if c.tokens[(i) & 7] == scope_token {
+            c.scope_open[(i) & 7] = 0;
         }
     }
 }
